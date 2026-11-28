@@ -2,7 +2,7 @@
 
 Read this first. The nightly librarian refreshes this file from merged pull
 requests. Verify a fact in code before you depend on it.
-Last refresh: 2026-11-27.
+Last refresh: 2026-11-28.
 
 ## Active work (last 14 days)
 
@@ -11,8 +11,9 @@ Last refresh: 2026-11-27.
   tmux stops parsing options before it sends typed text (#512). Skill
   suggestions use the active agent's skill catalog (#509).
 - **Docs**: the accounts design records the People tab and pending server-side
-  role enforcement (#515). STATE.md refreshes landed in #508, #510–#511,
-  #514, #516–#517, and #519–#524.
+  role enforcement (#515). It also records the To-do write routes that track
+  who made a change (#526). STATE.md refreshes landed in #508, #510–#511,
+  #514, #516–#517, and #519–#525.
 
 ## Open pull requests
 
