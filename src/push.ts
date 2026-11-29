@@ -26,6 +26,7 @@ import type { webcrypto } from "node:crypto";
 import { PATHS } from "./config.ts";
 import { encryptPushPayload } from "./push-encrypt.ts";
 import { notifyNativeAll } from "./push-native.ts";
+import { notifyApnsAll } from "./push-apns.ts";
 
 type JsonWebKey = webcrypto.JsonWebKey;
 
@@ -351,6 +352,9 @@ export async function notifyAll(
 ): Promise<void> {
   await notifyNativeAll(opts).catch((e) => {
     console.warn(`[push] native fan-out failed: ${e instanceof Error ? e.message : String(e)}`);
+  });
+  await notifyApnsAll(opts).catch((e) => {
+    console.warn(`[push] APNs fan-out failed: ${e instanceof Error ? e.message : String(e)}`);
   });
   let rows = await listSubscriptions();
   // Targeted notification → ONLY devices bound to that user. A device with no

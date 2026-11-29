@@ -345,6 +345,7 @@ import {
   type PushSubscription,
 } from "../push.ts";
 import { saveNativeToken, removeNativeToken } from "../push-native.ts";
+import { saveApnsToken, removeApnsToken, apnsConfigured } from "../push-apns.ts";
 import {
   listQuestions,
   getQuestion,
@@ -8370,6 +8371,19 @@ a{color:#60a5fa}
       if (path === "/api/push/native/unregister" && req.method === "POST") {
         const b = (await req.json().catch(() => null)) as { token?: string } | null;
         if (b?.token) await removeNativeToken(b.token);
+        return json({ ok: true });
+      }
+
+      // Native apps that push straight through Apple (the Subtract iPhone app).
+      // `configured` tells the app whether this server can push at all.
+      if (path === "/api/push/apns/register" && req.method === "POST") {
+        const why = await saveApnsToken(await req.json().catch(() => null));
+        if (why) return err(400, why);
+        return json({ ok: true, configured: apnsConfigured() });
+      }
+      if (path === "/api/push/apns/unregister" && req.method === "POST") {
+        const b = (await req.json().catch(() => null)) as { token?: unknown } | null;
+        if (typeof b?.token === "string") await removeApnsToken(b.token);
         return json({ ok: true });
       }
 
