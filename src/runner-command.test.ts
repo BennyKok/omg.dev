@@ -3,7 +3,7 @@ import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PATHS } from "./config.ts";
-import { claudeRunnerCommand, codexRunnerCommand, managedAisdkSessionArgv, managedCodexAisdkSessionArgv } from "./tmux.ts";
+import { antigravityRunnerCommand, claudeRunnerCommand, codexRunnerCommand, managedAisdkSessionArgv, managedCodexAisdkSessionArgv } from "./tmux.ts";
 
 const dir = mkdtempSync(join(tmpdir(), "omg-runner-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -39,6 +39,12 @@ describe("the program behind a Claude session", () => {
     const argv = managedCodexAisdkSessionArgv({ key: "k-1", name: "lfg-abc123", cwd: "/w", model: "gpt", resume: "t-1" });
     const at = argv.indexOf("--key");
     expect(argv.slice(at)).toEqual(["--key", "k-1", "--model", "gpt", "--cwd", "/w", "--managed-name", "lfg-abc123", "--resume", "t-1"]);
+  });
+
+  test("OMG_ANTIGRAVITY_RUNNER switches only Antigravity's structured sessions", () => {
+    const bin = join(dir, "subtract-server");
+    expect(antigravityRunnerCommand({ OMG_ANTIGRAVITY_RUNNER: bin })).toEqual([bin, "runner", "antigravity", "--data", PATHS.data]);
+    expect(antigravityRunnerCommand({})[1]).toEndWith("antigravity-acp-session.ts");
   });
 
   test("the session's own flags follow the program unchanged", () => {

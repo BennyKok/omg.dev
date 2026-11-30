@@ -1195,17 +1195,17 @@ export type ManagedAisdkSessionOptions = {
 /**
  * The program behind a Claude or Codex session: this checkout's Bun runner, or the Rust
  * runner (subtract-server, github.com/BennyKok/subtract-code server/) when
- * OMG_CLAUDE_RUNNER / OMG_CODEX_RUNNER names its binary. The Rust runner keeps the same
+ * OMG_CLAUDE_RUNNER / OMG_CODEX_RUNNER / OMG_ANTIGRAVITY_RUNNER names its binary. The Rust runner keeps the same
  * contract (the registry entry, the command file, transcript rows written straight to the
  * index), so serve drives both the same way. A value that is not an executable file is
  * ignored, and the Bun runner is used.
  */
 function runnerCommand(
-  agent: "claude" | "codex",
+  agent: "claude" | "codex" | "antigravity",
   harness: string,
   env: Record<string, string | undefined>,
 ): string[] {
-  const variable = agent === "claude" ? "OMG_CLAUDE_RUNNER" : "OMG_CODEX_RUNNER";
+  const variable = `OMG_${agent.toUpperCase()}_RUNNER`;
   const bin = env[variable]?.trim();
   if (bin) {
     try {
@@ -1225,6 +1225,10 @@ export function claudeRunnerCommand(env: Record<string, string | undefined> = pr
 
 export function codexRunnerCommand(env: Record<string, string | undefined> = process.env): string[] {
   return runnerCommand("codex", "codex-aisdk-session.ts", env);
+}
+
+export function antigravityRunnerCommand(env: Record<string, string | undefined> = process.env): string[] {
+  return runnerCommand("antigravity", "antigravity-acp-session.ts", env);
 }
 
 export function managedAisdkSessionArgv(opts: ManagedAisdkSessionOptions): string[] {
@@ -1482,10 +1486,11 @@ export function managedStructuredSessionArgv(
   moduleName: ManagedStructuredModule,
   opts: ManagedStructuredSessionOptions,
 ): string[] {
-  const harnessPath = `${import.meta.dir}/agents/backends/${moduleName}.ts`;
+  const program = moduleName === "antigravity-acp-session"
+    ? antigravityRunnerCommand()
+    : [process.execPath, `${import.meta.dir}/agents/backends/${moduleName}.ts`];
   const argv = [
-    process.execPath,
-    harnessPath,
+    ...program,
     "--key", opts.key,
     "--model", opts.model,
     "--cwd", opts.cwd,
