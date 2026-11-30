@@ -2,7 +2,7 @@
 
 Read this first. The nightly librarian refreshes this file from merged pull
 requests. Verify a fact in code before you depend on it.
-Last refresh: 2026-11-29.
+Last refresh: 2026-11-30.
 
 ## Active work (last 14 days)
 
@@ -12,8 +12,8 @@ Last refresh: 2026-11-29.
   suggestions use the active agent's skill catalog (#509).
 - **Docs**: the accounts design records the People tab and pending server-side
   role enforcement (#515). It also records the To-do write routes that track
-  who made a change (#526). STATE.md refreshes landed in #510–#511, #514,
-  #516–#517, #519–#525, and #527.
+  who made a change (#526). STATE.md refreshes landed in #511, #514,
+  #516–#517, #519–#525, and #527–#528.
 
 ## Open pull requests
 
