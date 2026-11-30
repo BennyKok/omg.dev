@@ -3,7 +3,7 @@ import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PATHS } from "./config.ts";
-import { claudeRunnerCommand, managedAisdkSessionArgv } from "./tmux.ts";
+import { claudeRunnerCommand, codexRunnerCommand, managedAisdkSessionArgv, managedCodexAisdkSessionArgv } from "./tmux.ts";
 
 const dir = mkdtempSync(join(tmpdir(), "omg-runner-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -29,6 +29,16 @@ describe("the program behind a Claude session", () => {
     for (const bin of [plain, join(dir, "missing"), dir]) {
       expect(claudeRunnerCommand({ OMG_CLAUDE_RUNNER: bin })[1]).toEndWith("aisdk-session.ts");
     }
+  });
+
+  test("OMG_CODEX_RUNNER does the same for Codex, independently", () => {
+    const bin = join(dir, "subtract-server");
+    expect(codexRunnerCommand({ OMG_CODEX_RUNNER: bin })).toEqual([bin, "runner", "codex", "--data", PATHS.data]);
+    expect(codexRunnerCommand({ OMG_CLAUDE_RUNNER: bin })[1]).toEndWith("codex-aisdk-session.ts");
+    expect(claudeRunnerCommand({ OMG_CODEX_RUNNER: bin })[1]).toEndWith("/aisdk-session.ts");
+    const argv = managedCodexAisdkSessionArgv({ key: "k-1", name: "lfg-abc123", cwd: "/w", model: "gpt", resume: "t-1" });
+    const at = argv.indexOf("--key");
+    expect(argv.slice(at)).toEqual(["--key", "k-1", "--model", "gpt", "--cwd", "/w", "--managed-name", "lfg-abc123", "--resume", "t-1"]);
   });
 
   test("the session's own flags follow the program unchanged", () => {

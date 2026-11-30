@@ -1193,24 +1193,38 @@ export type ManagedAisdkSessionOptions = {
 };
 
 /**
- * The program behind a Claude session: this checkout's Bun runner, or the Rust runner
- * (subtract-server, github.com/BennyKok/subtract-code server/) when OMG_CLAUDE_RUNNER names
- * its binary. The Rust runner keeps the same contract (the registry entry, the command
- * file, transcript rows written straight to the index), so serve drives both the same way.
- * A value that is not an executable file is ignored, and the Bun runner is used.
+ * The program behind a Claude or Codex session: this checkout's Bun runner, or the Rust
+ * runner (subtract-server, github.com/BennyKok/subtract-code server/) when
+ * OMG_CLAUDE_RUNNER / OMG_CODEX_RUNNER names its binary. The Rust runner keeps the same
+ * contract (the registry entry, the command file, transcript rows written straight to the
+ * index), so serve drives both the same way. A value that is not an executable file is
+ * ignored, and the Bun runner is used.
  */
-export function claudeRunnerCommand(env: Record<string, string | undefined> = process.env): string[] {
-  const bin = env.OMG_CLAUDE_RUNNER?.trim();
+function runnerCommand(
+  agent: "claude" | "codex",
+  harness: string,
+  env: Record<string, string | undefined>,
+): string[] {
+  const variable = agent === "claude" ? "OMG_CLAUDE_RUNNER" : "OMG_CODEX_RUNNER";
+  const bin = env[variable]?.trim();
   if (bin) {
     try {
       if (statSync(bin).isFile()) {
         accessSync(bin, fsConstants.X_OK);
-        return [bin, "runner", "claude", "--data", PATHS.data];
+        return [bin, "runner", agent, "--data", PATHS.data];
       }
     } catch {}
-    console.error(`[runner] OMG_CLAUDE_RUNNER=${bin} is not an executable file; using the Bun runner`);
+    console.error(`[runner] ${variable}=${bin} is not an executable file; using the Bun runner`);
   }
-  return [process.execPath, `${import.meta.dir}/agents/backends/aisdk-session.ts`];
+  return [process.execPath, `${import.meta.dir}/agents/backends/${harness}`];
+}
+
+export function claudeRunnerCommand(env: Record<string, string | undefined> = process.env): string[] {
+  return runnerCommand("claude", "aisdk-session.ts", env);
+}
+
+export function codexRunnerCommand(env: Record<string, string | undefined> = process.env): string[] {
+  return runnerCommand("codex", "codex-aisdk-session.ts", env);
 }
 
 export function managedAisdkSessionArgv(opts: ManagedAisdkSessionOptions): string[] {
@@ -1276,9 +1290,8 @@ export type ManagedCodexAisdkSessionOptions = {
 };
 
 export function managedCodexAisdkSessionArgv(opts: ManagedCodexAisdkSessionOptions): string[] {
-  const harnessPath = `${import.meta.dir}/agents/backends/codex-aisdk-session.ts`;
   const argv = [
-    process.execPath, harnessPath,
+    ...codexRunnerCommand(),
     "--key", opts.key,
     "--model", opts.model,
     "--cwd", opts.cwd,
