@@ -339,6 +339,8 @@ function flagValue(argv: string[], flag: string): string | null {
 }
 
 function isBackend(argv: string[]): boolean {
+  // The Bun runner, or the Rust one (`subtract-server runner <agent> ...`).
+  if (baseName(argv[0] ?? "") === "subtract-server" && argv[1] === "runner") return true;
   return argv.some((arg) => arg.endsWith("aisdk-session.ts"));
 }
 

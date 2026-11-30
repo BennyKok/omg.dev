@@ -2,7 +2,7 @@ import { ensureCustomProviders, isCustomModel } from "./custom-models.ts";
 // Map a live process to its tmux pane and inject input. Claude Code sessions
 // run inside tmux panes; we discover the `claude` pid via pgrep/proc, walk up
 // its parent chain to the pane's top process, and `send-keys` into that pane.
-import { readFileSync, writeFileSync, existsSync, realpathSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, realpathSync, mkdirSync, statSync, accessSync, constants as fsConstants } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { reposRoot } from "./projects";
@@ -1192,10 +1192,30 @@ export type ManagedAisdkSessionOptions = {
   recoveredAt?: number;
 };
 
+/**
+ * The program behind a Claude session: this checkout's Bun runner, or the Rust runner
+ * (subtract-server, github.com/BennyKok/subtract-code server/) when OMG_CLAUDE_RUNNER names
+ * its binary. The Rust runner keeps the same contract (the registry entry, the command
+ * file, transcript rows written straight to the index), so serve drives both the same way.
+ * A value that is not an executable file is ignored, and the Bun runner is used.
+ */
+export function claudeRunnerCommand(env: Record<string, string | undefined> = process.env): string[] {
+  const bin = env.OMG_CLAUDE_RUNNER?.trim();
+  if (bin) {
+    try {
+      if (statSync(bin).isFile()) {
+        accessSync(bin, fsConstants.X_OK);
+        return [bin, "runner", "claude", "--data", PATHS.data];
+      }
+    } catch {}
+    console.error(`[runner] OMG_CLAUDE_RUNNER=${bin} is not an executable file; using the Bun runner`);
+  }
+  return [process.execPath, `${import.meta.dir}/agents/backends/aisdk-session.ts`];
+}
+
 export function managedAisdkSessionArgv(opts: ManagedAisdkSessionOptions): string[] {
-  const harnessPath = `${import.meta.dir}/agents/backends/aisdk-session.ts`;
   const argv = [
-    process.execPath, harnessPath,
+    ...claudeRunnerCommand(),
     "--session", opts.sessionId,
     "--model", opts.model,
     "--cwd", opts.cwd,
