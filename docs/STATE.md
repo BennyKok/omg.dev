@@ -2,17 +2,14 @@
 
 Read this first. The nightly librarian refreshes this file from merged pull
 requests. Verify a fact in code before you depend on it.
-Last refresh: 2026-12-02.
+Last refresh: 2026-12-03.
 
 ## Active work (last 14 days)
 
 - **Dashboard**: the To-do tab and `omg_todo` use the same local list (#518).
-- **Agent sessions**: failed Claude turns appear in the transcript (#513).
-  tmux stops parsing options before it sends typed text (#512).
-- **Docs**: the accounts design records the People tab and pending server-side
-  role enforcement (#515). It also records the To-do write routes that track
-  who made a change (#526). STATE.md refreshes landed in #514,
-  #516–#517, #519–#525, and #527–#530.
+- **Docs**: the accounts design records the To-do write routes that track
+  who made a change (#526). STATE.md refreshes landed in #516–#517,
+  #519–#525, and #527–#531.
 
 ## Open pull requests
 
