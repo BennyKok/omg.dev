@@ -1,0 +1,27 @@
+name: checks
+
+# Repository rules that replaced agent prose (scripts/agent-rules.test.ts).
+# The file needs no dependencies, so there is no install step and the job
+# finishes in seconds. It does not build, deploy or release anything.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  agent-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: latest
+
+      - name: Repository rules
+        run: bun test scripts/agent-rules.test.ts

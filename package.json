@@ -31,7 +31,7 @@
     "bench:queue": "bun run scripts/benchmark-queue.ts",
     "build:packages": "bash scripts/pack-packages.sh --build-only",
     "pack:packages": "bash scripts/pack-packages.sh",
-    "typecheck": "bun x tsc -p tsconfig.json --noEmit",
+    "typecheck": "bun run scripts/prepare-test-builds.ts && bun x tsc -p tsconfig.json --noEmit",
     "chat:smoke": "bun run scripts/chat-ingest-smoke.ts",
     "desktop:dev": "bun run --cwd desktop desktop:dev",
     "desktop:build": "bun run --cwd desktop desktop:build",
