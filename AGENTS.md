@@ -17,6 +17,9 @@ omg.dev services without the owner's decision.
 - Stop only the process IDs that you started. Never stop agent CLIs by name
   (`pkill`, `killall`): live managed sessions run the same binaries
   (2026-11-18, two Antigravity sessions killed).
+- To see a web change, run `bun run dev` in `web/`. Do not build a production
+  bundle locally or copy one over a running install: it peaks near 1.7 GB, and
+  parallel agent builds have stalled this shared machine.
 - Bind temporary servers to `127.0.0.1`. Never run the real agent CLIs from a
   test; point `PATH` at a fake.
 
