@@ -2,14 +2,13 @@
 
 Read this first. The nightly librarian refreshes this file from merged pull
 requests. Verify a fact in code before you depend on it.
-Last refresh: 2026-12-05.
+Last refresh: 2026-12-06.
 
 ## Active work (last 14 days)
 
-- **Dashboard**: the To-do tab and `omg_todo` use the same local list (#518).
 - **Docs**: the accounts design records the To-do write routes that track
-  who made a change (#526). STATE.md refreshes landed in #519–#525 and
-  #527–#533.
+  who made a change (#526). STATE.md refreshes landed in #520–#525 and
+  #527–#534.
 
 ## Open pull requests
 
