@@ -2,13 +2,13 @@
 
 Read this first. The nightly librarian refreshes this file from merged pull
 requests. Verify a fact in code before you depend on it.
-Last refresh: 2026-12-08.
+Last refresh: 2026-12-09.
 
 ## Active work (last 14 days)
 
 - **Docs**: the accounts design records the To-do write routes that track
-  who made a change (#526). STATE.md refreshes landed in #522–#525 and
-  #527–#536.
+  who made a change (#526). STATE.md refreshes landed in #523–#525 and
+  #527–#537.
 
 ## Open pull requests
 
