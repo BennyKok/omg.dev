@@ -2,18 +2,18 @@
 
 Read this first. The nightly librarian refreshes this file from merged pull
 requests. Verify a fact in code before you depend on it.
-Last refresh: 2026-12-10.
+Last refresh: 2026-12-11.
 
 ## Active work (last 14 days)
 
-- **Docs**: the accounts design lists the To-do write routes that record who
-  made a change (#526). The nightly state refreshes landed in #524–#525 and
-  #527–#538.
+- **User accounts** — The design lists the To-do write routes that record who
+  made a change (#526).
+- **Repository docs** — The nightly state refreshes landed in #525 and #527–#539.
 
 ## Open pull requests
 
-- In progress: none at refresh time.
-- Stale (no update for 30+ days): none at refresh time.
+- No pull requests were in progress at refresh time.
+- No pull requests had gone 30 days or more without an update.
 
 ## Where things are
 
