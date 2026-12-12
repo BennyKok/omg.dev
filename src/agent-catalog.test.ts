@@ -17,11 +17,11 @@ import {
 } from "./agent-catalog.ts";
 
 test("offers the current Codex models", () => {
-  for (const id of ["gpt-6.2-sol", "gpt-6.1-sol", "gpt-6-astra", "gpt-6.1-terra", "gpt-6-sol", "gpt-6-luna"]) {
+  for (const id of ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-sol", "gpt-6-astra", "gpt-6.1-terra", "gpt-6-sol", "gpt-6-luna"]) {
     expect(CODEX_MODELS).toContain(id);
     expect(CODEX_AISDK_MODELS).toContain(id);
   }
-  expect(CODEX_MODELS[0]).toBe("gpt-6.2-sol");
+  expect(CODEX_MODELS[0]).toBe("gpt-6.3-astra");
 });
 
 // The harness resolves each alias to the newest release of its family, so

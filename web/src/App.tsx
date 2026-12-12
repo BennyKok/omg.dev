@@ -1469,6 +1469,7 @@ type SlashSkillState = {
 const CLAUDE_MODELS = ["opus", "fable", "sonnet", "haiku"];
 // Fallback until the server catalog arrives; `codex debug models` owns the real list.
 const CODEX_MODELS = [
+  "gpt-6.3-astra",
   "gpt-6.2-sol",
   "gpt-6.2-astra",
   "gpt-6.1-terra",

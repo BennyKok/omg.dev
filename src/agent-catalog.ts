@@ -46,8 +46,9 @@ export function isFullClaudeModelId(model: string): boolean {
 }
 // Fallback only. `codex debug models` (model-discovery.ts) is authoritative
 // and replaces this list, in Codex's own order, newest first. Copied from
-// codex-cli 0.169.0 on 2026-11-18.
+// codex-cli 0.177.3 on 2026-12-12.
 export const CODEX_MODELS: string[] = [
+  "gpt-6.3-astra",
   "gpt-6.2-sol",
   "gpt-6.2-astra",
   "gpt-6.1-terra",
