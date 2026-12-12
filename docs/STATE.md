@@ -2,13 +2,11 @@
 
 Read this first. The nightly librarian refreshes this file from merged pull
 requests. Verify a fact in code before you depend on it.
-Last refresh: 2026-12-11.
+Last refresh: 2026-12-12.
 
 ## Active work (last 14 days)
 
-- **User accounts** — The design lists the To-do write routes that record who
-  made a change (#526).
-- **Repository docs** — The nightly state refreshes landed in #525 and #527–#539.
+- **Repository docs** — Nightly state refreshes merged in #527–#540.
 
 ## Open pull requests
 
