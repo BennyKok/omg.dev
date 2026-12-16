@@ -2,11 +2,11 @@
 
 Read this first. The nightly librarian refreshes this file from merged pull
 requests. Verify a fact in code before you depend on it.
-Last refresh: 2026-12-15.
+Last refresh: 2026-12-16.
 
 ## Active work (last 14 days)
 
-- **Repository docs** — Nightly state refreshes merged in #530–#543.
+- **Repository docs** — Nightly state refreshes merged in #531–#544.
 
 ## Open pull requests
 
