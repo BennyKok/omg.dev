@@ -2,11 +2,11 @@
 
 Read this first. The nightly librarian refreshes this file from merged pull
 requests. Verify a fact in code before you depend on it.
-Last refresh: 2026-12-17.
+Last refresh: 2026-12-18.
 
 ## Active work (last 14 days)
 
-- **Repository docs** — Nightly state refreshes merged in #532–#545.
+- **Repository docs** — Nightly state refreshes merged in #533–#546.
 
 ## Open pull requests
 
@@ -24,6 +24,6 @@ Last refresh: 2026-12-17.
   are in `src/peer-machines.ts`.
 - Event hooks are in `src/events/`. Session plans are in `src/session-plan.ts`.
   The terminal panel is in `web/src/components/terminal-panel.tsx`.
-- The separate `vibes` repository owns the hosted product, billing, and fleet.
+- The hosted product is in `next/` in the separate `vibes` repository.
 - The remaining design and protocol documents are in `docs/`. Check their
   status against the code.
